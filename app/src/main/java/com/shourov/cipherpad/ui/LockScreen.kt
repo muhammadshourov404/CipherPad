@@ -97,7 +97,7 @@ fun LockScreen(repo: NoteRepository) {
                     try {
                         if (vaultExists) repo.unlock(chars) else repo.createVault(chars)
                     } finally {
-                        chars.fill('')
+                        chars.fill(Char.MIN_VALUE)
                     }
                 }
                 if (key != null) {
