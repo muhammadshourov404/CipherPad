@@ -144,7 +144,7 @@ private fun MainApp(repo: NoteRepository) {
             } else {
                 when (tabs[selected]) {
                     Tab.Notes -> NotesScreen(notes = notes, onOpen = { editingId = it.id })
-                    Tab.Tools -> ToolsHub()
+                    Tab.Tools -> ToolsRoot()
                     Tab.Vault -> VaultScreen()
                     Tab.Settings -> SettingsScreen()
                 }
