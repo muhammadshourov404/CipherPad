@@ -10,6 +10,8 @@ import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import com.shourov.cipherpad.crypto.VaultSession
 import com.shourov.cipherpad.data.Note
 import com.shourov.cipherpad.data.NoteRepository
 import com.shourov.cipherpad.ui.theme.Accent
@@ -46,7 +49,17 @@ private enum class Tab(val title: String, val icon: ImageVector) {
 fun CipherPadApp() {
     val context = LocalContext.current
     val repo = remember { NoteRepository(context.applicationContext) }
-    val notes = remember { mutableStateListOf<Note>().apply { addAll(repo.load()) } }
+    if (VaultSession.unlocked) {
+        MainApp(repo)
+    } else {
+        LockScreen(repo)
+    }
+}
+
+@Composable
+private fun MainApp(repo: NoteRepository) {
+    val key = VaultSession.key ?: return
+    val notes = remember { mutableStateListOf<Note>().apply { addAll(repo.load(key)) } }
     var selected by rememberSaveable { mutableIntStateOf(0) }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
     val tabs = Tab.entries
@@ -56,7 +69,7 @@ fun CipherPadApp() {
         val sorted = notes.sortedByDescending { it.updatedAt }
         notes.clear()
         notes.addAll(sorted)
-        repo.save(sorted)
+        repo.save(key, sorted)
     }
 
     BackHandler(enabled = isEditing) { editingId = null }
@@ -154,10 +167,21 @@ private fun VaultScreen() {
     ScreenColumn("Vault", "Encrypted local storage.") {
         item {
             InfoCard(
-                "Vault is not set up yet",
-                "AES-GCM encryption and master password setup arrive in the next step.",
-                "locked"
+                "AES-256-GCM active",
+                "Notes are encrypted with a key derived from your master password using PBKDF2-HMAC-SHA256. The key lives in memory only while the vault is unlocked.",
+                "unlocked"
             )
+        }
+        item {
+            Button(
+                onClick = { VaultSession.lock() },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Accent,
+                    contentColor = Obsidian
+                )
+            ) {
+                Text("Lock now")
+            }
         }
     }
 }
@@ -166,6 +190,6 @@ private fun VaultScreen() {
 private fun SettingsScreen() {
     ScreenColumn("Settings", "App preferences.") {
         item { InfoCard("Language", "English (default).") }
-        item { InfoCard("About", "CipherPad v0.1.0") }
+        item { InfoCard("About", "CipherPad v0.2.0") }
     }
 }
