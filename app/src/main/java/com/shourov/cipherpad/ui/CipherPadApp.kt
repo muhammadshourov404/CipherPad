@@ -191,5 +191,6 @@ private fun SettingsScreen() {
     ScreenColumn("Settings", "App preferences.") {
         item { InfoCard("Language", "English (default).") }
         item { InfoCard("About", "CipherPad v0.2.0") }
+                item { AccountSection() }
     }
 }
