@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shourov.cipherpad.tools.SecurityTools
 import com.shourov.cipherpad.tools.ToolFunctions
 import com.shourov.cipherpad.ui.theme.Accent
 import com.shourov.cipherpad.ui.theme.Obsidian
@@ -77,6 +78,25 @@ private val toolDefs = listOf(
     ToolDef(
         "jwt", "JWT inspector", "Decode header and payload. No signature check.",
         listOf("Decode" to ToolFunctions::jwtDecode)
+    ),
+    ToolDef(
+        "secrets", "Secret scanner", "Find API keys, tokens and private keys in text.",
+        listOf("Scan" to SecurityTools::scanSecrets)
+    ),
+    ToolDef(
+        "redact", "Log redactor", "Mask IPs, emails, tokens, cookies and auth headers.",
+        listOf("Redact" to SecurityTools::redact)
+    ),
+    ToolDef(
+        "defang", "Defang / Refang", "Make links and indicators safe to share.",
+        listOf(
+            "Defang" to SecurityTools::defang,
+            "Refang" to SecurityTools::refang
+        )
+    ),
+    ToolDef(
+        "cidr", "CIDR calculator", "IPv4 range from CIDR, for example 192.168.1.0/24.",
+        listOf("Calculate" to SecurityTools::cidr)
     )
 )
 
