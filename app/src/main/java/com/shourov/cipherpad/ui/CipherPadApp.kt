@@ -1,6 +1,7 @@
 package com.shourov.cipherpad.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -31,6 +32,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.shourov.cipherpad.R
 import com.shourov.cipherpad.crypto.VaultSession
 import com.shourov.cipherpad.data.Note
 import com.shourov.cipherpad.data.NoteRepository
@@ -39,11 +42,11 @@ import com.shourov.cipherpad.ui.theme.Obsidian
 import com.shourov.cipherpad.ui.theme.Surface1
 import java.util.UUID
 
-private enum class Tab(val title: String, val icon: ImageVector) {
-    Notes("Notes", Icons.Default.Edit),
-    Tools("Tools", Icons.Default.Build),
-    Vault("Vault", Icons.Default.Lock),
-    Settings("Settings", Icons.Default.Settings)
+private enum class Tab(@StringRes val titleRes: Int, val icon: ImageVector) {
+    Notes(R.string.tab_notes, Icons.Default.Edit),
+    Tools(R.string.tab_tools, Icons.Default.Build),
+    Vault(R.string.tab_vault, Icons.Default.Lock),
+    Settings(R.string.tab_settings, Icons.Default.Settings)
 }
 
 @Composable
@@ -102,7 +105,10 @@ private fun MainApp(repo: NoteRepository) {
                     containerColor = Accent,
                     contentColor = Obsidian
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = "New note")
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = stringResource(R.string.cd_new_note)
+                    )
                 }
             }
         },
@@ -113,8 +119,13 @@ private fun MainApp(repo: NoteRepository) {
                         NavigationBarItem(
                             selected = selected == index,
                             onClick = { selected = index },
-                            icon = { Icon(tab.icon, contentDescription = tab.title) },
-                            label = { Text(tab.title) }
+                            icon = {
+                                Icon(
+                                    tab.icon,
+                                    contentDescription = stringResource(tab.titleRes)
+                                )
+                            },
+                            label = { Text(stringResource(tab.titleRes)) }
                         )
                     }
                 }
@@ -174,12 +185,15 @@ private fun MainApp(repo: NoteRepository) {
 
 @Composable
 private fun VaultScreen() {
-    ScreenColumn("Vault", "Encrypted local storage.") {
+    ScreenColumn(
+        stringResource(R.string.vault_title),
+        stringResource(R.string.vault_subtitle)
+    ) {
         item {
             InfoCard(
-                "AES-256-GCM active",
-                "Notes are encrypted with a key derived from your master password using PBKDF2-HMAC-SHA256. The key lives in memory only while the vault is unlocked.",
-                "unlocked"
+                stringResource(R.string.vault_card_title),
+                stringResource(R.string.vault_card_body),
+                stringResource(R.string.vault_tag)
             )
         }
         item {
@@ -190,7 +204,7 @@ private fun VaultScreen() {
                     contentColor = Obsidian
                 )
             ) {
-                Text("Lock now")
+                Text(stringResource(R.string.vault_lock_now))
             }
         }
     }
@@ -198,9 +212,12 @@ private fun VaultScreen() {
 
 @Composable
 private fun SettingsScreen() {
-    ScreenColumn("Settings", "App preferences.") {
-        item { InfoCard("Language", "English (default).") }
-        item { InfoCard("About", "CipherPad v0.3.0") }
+    ScreenColumn(
+        stringResource(R.string.settings_title),
+        stringResource(R.string.settings_subtitle)
+    ) {
+        item { LanguageSection() }
+        item { InfoCard(stringResource(R.string.settings_about), "CipherPad v0.4.0") }
         item { AccountSection() }
         item { AutoLockSection() }
     }
