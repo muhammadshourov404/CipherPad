@@ -46,4 +46,85 @@
     <string name="settings_about">About</string>
     <string name="language_title">Language</string>
     <string name="language_system">System default</string>
+
+    <string name="account_title">Cloud account</string>
+    <string name="account_desc">Only your encrypted vault is uploaded. Your master password never leaves this device.</string>
+    <string name="account_email">Email</string>
+    <string name="account_password">Account password</string>
+    <string name="account_sign_in">Sign in</string>
+    <string name="account_create">Create account</string>
+    <string name="account_signed_in_as">Signed in as %1$s</string>
+    <string name="account_upload">Upload encrypted backup</string>
+    <string name="account_restore">Restore from cloud</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_enter_both">Enter email and password.</string>
+    <string name="account_signed_in_msg">Signed in.</string>
+    <string name="account_need_valid">Use a valid email and at least 8 characters.</string>
+    <string name="account_created">Account created and signed in.</string>
+    <string name="account_uploaded">Encrypted backup uploaded.</string>
+    <string name="account_restore_title">Restore from cloud?</string>
+    <string name="account_restore_body">This replaces the vault on this device with the cloud copy. The current local vault is kept as a backup file. You will need the master password used when the cloud backup was made.</string>
+    <string name="account_restore_confirm">Restore</string>
+    <string name="account_cancel">Cancel</string>
+    <string name="account_restored">Restored. Unlock with the master password of that backup.</string>
+    <string name="account_no_backup">No backup found in the cloud.</string>
+    <string name="account_generic_error">Something went wrong.</string>
+
+    <string name="autolock_title">Auto-lock</string>
+    <string name="autolock_desc">Lock the vault after the app has been in the background for:</string>
+    <string name="autolock_note">Turning the screen off always locks the vault. Copied text is cleared from the clipboard after 30 seconds.</string>
+    <string name="lock_delay_now">Immediately</string>
+    <string name="lock_delay_30s">30 seconds</string>
+    <string name="lock_delay_1m">1 minute</string>
+    <string name="lock_delay_5m">5 minutes</string>
+
+    <string name="tools_title">Tools</string>
+    <string name="tools_subtitle">Offline. Nothing leaves your device.</string>
+    <string name="tag_offline">offline</string>
+    <string name="tools_utilities">Utilities</string>
+    <string name="tools_editor">Editor</string>
+    <string name="tools_diff">Diff</string>
+
+    <string name="tool_base64_title">Base64</string>
+    <string name="tool_base64_desc">Encode or decode text.</string>
+    <string name="tool_hex_title">Hex</string>
+    <string name="tool_hex_desc">Convert text to hex and back.</string>
+    <string name="tool_url_title">URL encode</string>
+    <string name="tool_url_desc">Percent-encode or decode URL text.</string>
+    <string name="tool_hash_title">Hash generator</string>
+    <string name="tool_hash_desc">SHA-256, SHA-512, SHA-1 and MD5 of text.</string>
+    <string name="tool_jwt_title">JWT inspector</string>
+    <string name="tool_jwt_desc">Decode header and payload. No signature check.</string>
+    <string name="tool_secrets_title">Secret scanner</string>
+    <string name="tool_secrets_desc">Find API keys, tokens and private keys in text.</string>
+    <string name="tool_redact_title">Log redactor</string>
+    <string name="tool_redact_desc">Mask IPs, emails, tokens, cookies and auth headers.</string>
+    <string name="tool_defang_title">Defang / Refang</string>
+    <string name="tool_defang_desc">Make links and indicators safe to share.</string>
+    <string name="tool_cidr_title">CIDR calculator</string>
+    <string name="tool_cidr_desc">IPv4 range from CIDR, for example 192.168.1.0/24.</string>
+
+    <string name="action_encode">Encode</string>
+    <string name="action_decode">Decode</string>
+    <string name="action_compute">Compute</string>
+    <string name="action_scan">Scan</string>
+    <string name="action_redact">Redact</string>
+    <string name="action_defang">Defang</string>
+    <string name="action_refang">Refang</string>
+    <string name="action_calculate">Calculate</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_copy_output">Copy output</string>
+    <string name="tool_input">Input</string>
+    <string name="tool_output">Output</string>
+    <string name="tool_invalid">Invalid input for this operation.</string>
+
+    <string name="editor_copy">Copy</string>
+    <string name="editor_to_note">To note</string>
+    <string name="editor_lines">%1$d ln</string>
+    <string name="diff_original">Original</string>
+    <string name="diff_changed">Changed</string>
+    <string name="diff_compare">Compare</string>
+    <string name="diff_none">No differences.</string>
+    <string name="diff_summary">+%1$d added, -%2$d removed</string>
+    <string name="diff_failed">Could not compare. The inputs may be too large.</string>
 </resources>
