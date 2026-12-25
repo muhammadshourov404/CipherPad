@@ -4,17 +4,18 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.setValue
+import com.shourov.cipherpad.R
 
 object LockSettings {
     private const val PREFS = "cipherpad_prefs"
     private const val KEY = "lock_delay_ms"
     private var loaded = false
 
-    val options: List<Pair<String, Long>> = listOf(
-        "Immediately" to 0L,
-        "30 seconds" to 30_000L,
-        "1 minute" to 60_000L,
-        "5 minutes" to 300_000L
+    val options: List<Pair<Int, Long>> = listOf(
+        R.string.lock_delay_now to 0L,
+        R.string.lock_delay_30s to 30_000L,
+        R.string.lock_delay_1m to 60_000L,
+        R.string.lock_delay_5m to 300_000L
     )
 
     var delayMs by mutableLongStateOf(0L)
