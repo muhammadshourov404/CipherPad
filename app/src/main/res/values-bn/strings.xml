@@ -44,4 +44,85 @@
     <string name="settings_about">পরিচিতি</string>
     <string name="language_title">ভাষা</string>
     <string name="language_system">সিস্টেম ডিফল্ট</string>
+
+    <string name="account_title">ক্লাউড অ্যাকাউন্ট</string>
+    <string name="account_desc">শুধু আপনার এনক্রিপ্টেড ভল্ট আপলোড হয়। আপনার মাস্টার পাসওয়ার্ড কখনো এই ডিভাইস ছেড়ে যায় না।</string>
+    <string name="account_email">ইমেইল</string>
+    <string name="account_password">অ্যাকাউন্টের পাসওয়ার্ড</string>
+    <string name="account_sign_in">সাইন ইন</string>
+    <string name="account_create">অ্যাকাউন্ট তৈরি করুন</string>
+    <string name="account_signed_in_as">%1$s হিসেবে সাইন ইন করা আছে</string>
+    <string name="account_upload">এনক্রিপ্টেড ব্যাকআপ আপলোড করুন</string>
+    <string name="account_restore">ক্লাউড থেকে পুনরুদ্ধার করুন</string>
+    <string name="account_sign_out">সাইন আউট</string>
+    <string name="account_enter_both">ইমেইল ও পাসওয়ার্ড দিন।</string>
+    <string name="account_signed_in_msg">সাইন ইন সম্পন্ন হয়েছে।</string>
+    <string name="account_need_valid">সঠিক ইমেইল ও কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।</string>
+    <string name="account_created">অ্যাকাউন্ট তৈরি হয়েছে ও সাইন ইন করা হয়েছে।</string>
+    <string name="account_uploaded">এনক্রিপ্টেড ব্যাকআপ আপলোড হয়েছে।</string>
+    <string name="account_restore_title">ক্লাউড থেকে পুনরুদ্ধার করবেন?</string>
+    <string name="account_restore_body">এতে এই ডিভাইসের ভল্ট ক্লাউডের কপি দিয়ে বদলে যাবে। বর্তমান লোকাল ভল্ট একটি ব্যাকআপ ফাইল হিসেবে রাখা হবে। ক্লাউড ব্যাকআপ তৈরির সময় যে মাস্টার পাসওয়ার্ড ছিল সেটি আপনার লাগবে।</string>
+    <string name="account_restore_confirm">পুনরুদ্ধার করুন</string>
+    <string name="account_cancel">বাতিল</string>
+    <string name="account_restored">পুনরুদ্ধার হয়েছে। ওই ব্যাকআপের মাস্টার পাসওয়ার্ড দিয়ে আনলক করুন।</string>
+    <string name="account_no_backup">ক্লাউডে কোনো ব্যাকআপ পাওয়া যায়নি।</string>
+    <string name="account_generic_error">কিছু ভুল হয়েছে।</string>
+
+    <string name="autolock_title">অটো-লক</string>
+    <string name="autolock_desc">অ্যাপ ব্যাকগ্রাউন্ডে থাকার এত সময় পর ভল্ট লক হবে:</string>
+    <string name="autolock_note">স্ক্রিন বন্ধ করলে ভল্ট সবসময় লক হয়ে যায়। কপি করা লেখা ৩০ সেকেন্ড পর ক্লিপবোর্ড থেকে মুছে যায়।</string>
+    <string name="lock_delay_now">সঙ্গে সঙ্গে</string>
+    <string name="lock_delay_30s">৩০ সেকেন্ড</string>
+    <string name="lock_delay_1m">১ মিনিট</string>
+    <string name="lock_delay_5m">৫ মিনিট</string>
+
+    <string name="tools_title">টুলস</string>
+    <string name="tools_subtitle">অফলাইনে চলে। কিছুই আপনার ডিভাইস ছেড়ে যায় না।</string>
+    <string name="tag_offline">অফলাইন</string>
+    <string name="tools_utilities">ইউটিলিটি</string>
+    <string name="tools_editor">এডিটর</string>
+    <string name="tools_diff">ডিফ</string>
+
+    <string name="tool_base64_title">Base64</string>
+    <string name="tool_base64_desc">টেক্সট এনকোড বা ডিকোড করুন।</string>
+    <string name="tool_hex_title">হেক্স (Hex)</string>
+    <string name="tool_hex_desc">টেক্সটকে হেক্সে রূপান্তর করুন ও ফিরিয়ে আনুন।</string>
+    <string name="tool_url_title">URL এনকোড</string>
+    <string name="tool_url_desc">URL টেক্সট পারসেন্ট-এনকোড বা ডিকোড করুন।</string>
+    <string name="tool_hash_title">হ্যাশ জেনারেটর</string>
+    <string name="tool_hash_desc">টেক্সটের SHA-256, SHA-512, SHA-1 ও MD5 হ্যাশ।</string>
+    <string name="tool_jwt_title">JWT ডিকোডার</string>
+    <string name="tool_jwt_desc">হেডার ও পেলোড ডিকোড করুন। সিগনেচার যাচাই হয় না।</string>
+    <string name="tool_secrets_title">সিক্রেট স্ক্যানার</string>
+    <string name="tool_secrets_desc">লেখার মধ্যে API কী, টোকেন ও প্রাইভেট কী খুঁজুন।</string>
+    <string name="tool_redact_title">লগ রিডাক্টর</string>
+    <string name="tool_redact_desc">IP, ইমেইল, টোকেন, কুকি ও অথ হেডার মাস্ক করুন।</string>
+    <string name="tool_defang_title">ডিফ্যাং / রিফ্যাং</string>
+    <string name="tool_defang_desc">লিংক ও ইন্ডিকেটর নিরাপদে শেয়ার করার উপযোগী করুন।</string>
+    <string name="tool_cidr_title">CIDR ক্যালকুলেটর</string>
+    <string name="tool_cidr_desc">CIDR থেকে IPv4 রেঞ্জ, যেমন 192.168.1.0/24।</string>
+
+    <string name="action_encode">এনকোড</string>
+    <string name="action_decode">ডিকোড</string>
+    <string name="action_compute">গণনা করুন</string>
+    <string name="action_scan">স্ক্যান করুন</string>
+    <string name="action_redact">মাস্ক করুন</string>
+    <string name="action_defang">ডিফ্যাং</string>
+    <string name="action_refang">রিফ্যাং</string>
+    <string name="action_calculate">হিসাব করুন</string>
+    <string name="action_clear">মুছে ফেলুন</string>
+    <string name="action_copy_output">আউটপুট কপি করুন</string>
+    <string name="tool_input">ইনপুট</string>
+    <string name="tool_output">আউটপুট</string>
+    <string name="tool_invalid">এই কাজের জন্য ইনপুটটি সঠিক নয়।</string>
+
+    <string name="editor_copy">কপি</string>
+    <string name="editor_to_note">নোটে নিন</string>
+    <string name="editor_lines">%1$d লাইন</string>
+    <string name="diff_original">মূল লেখা</string>
+    <string name="diff_changed">পরিবর্তিত লেখা</string>
+    <string name="diff_compare">তুলনা করুন</string>
+    <string name="diff_none">কোনো পার্থক্য নেই।</string>
+    <string name="diff_summary">+%1$dটি যোগ, -%2$dটি বাদ</string>
+    <string name="diff_failed">তুলনা করা যায়নি। লেখা খুব বড় হতে পারে।</string>
 </resources>
