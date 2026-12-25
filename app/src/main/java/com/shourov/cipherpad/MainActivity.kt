@@ -15,6 +15,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.content.ContextCompat
 import com.shourov.cipherpad.crypto.LockSettings
 import com.shourov.cipherpad.crypto.VaultSession
+import com.shourov.cipherpad.locale.LocaleHelper
 import com.shourov.cipherpad.ui.CipherPadApp
 import com.shourov.cipherpad.ui.theme.CipherPadTheme
 
@@ -24,6 +25,10 @@ class MainActivity : ComponentActivity() {
         override fun onReceive(context: Context?, intent: Intent?) {
             VaultSession.lock()
         }
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
