@@ -28,11 +28,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shourov.cipherpad.R
 import com.shourov.cipherpad.cloud.CloudAccount
 import com.shourov.cipherpad.cloud.CloudException
 import com.shourov.cipherpad.crypto.VaultSession
@@ -68,6 +70,15 @@ fun AccountSection() {
     var message by remember { mutableStateOf<String?>(null) }
     var confirmRestore by remember { mutableStateOf(false) }
 
+    val msgEnterBoth = stringResource(R.string.account_enter_both)
+    val msgSignedIn = stringResource(R.string.account_signed_in_msg)
+    val msgNeedValid = stringResource(R.string.account_need_valid)
+    val msgCreated = stringResource(R.string.account_created)
+    val msgUploaded = stringResource(R.string.account_uploaded)
+    val msgRestored = stringResource(R.string.account_restored)
+    val msgNoBackup = stringResource(R.string.account_no_backup)
+    val msgGeneric = stringResource(R.string.account_generic_error)
+
     fun launchTask(block: suspend () -> String) {
         if (busy) return
         busy = true
@@ -76,9 +87,9 @@ fun AccountSection() {
             message = try {
                 block()
             } catch (e: CloudException) {
-                e.message ?: "Request failed."
+                e.message ?: msgGeneric
             } catch (e: Exception) {
-                "Something went wrong."
+                msgGeneric
             }
             busy = false
         }
@@ -91,14 +102,14 @@ fun AccountSection() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Cloud account",
+                text = stringResource(R.string.account_title),
                 color = TextPrimary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Only your encrypted vault is uploaded. Your master password never leaves this device.",
+                text = stringResource(R.string.account_desc),
                 color = TextMuted,
                 fontSize = 14.sp
             )
@@ -108,7 +119,7 @@ fun AccountSection() {
                 OutlinedTextField(
                     value = email,
                     onValueChange = { email = it },
-                    label = { Text("Email") },
+                    label = { Text(stringResource(R.string.account_email)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     modifier = Modifier.fillMaxWidth(),
@@ -118,7 +129,7 @@ fun AccountSection() {
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text("Account password") },
+                    label = { Text(stringResource(R.string.account_password)) },
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -132,11 +143,11 @@ fun AccountSection() {
                         onClick = {
                             launchTask {
                                 if (email.isBlank() || password.isEmpty()) {
-                                    "Enter email and password."
+                                    msgEnterBoth
                                 } else {
                                     CloudAccount.signIn(email.trim(), password)
                                     password = ""
-                                    "Signed in."
+                                    msgSignedIn
                                 }
                             }
                         },
@@ -145,29 +156,29 @@ fun AccountSection() {
                             contentColor = Obsidian
                         )
                     ) {
-                        Text("Sign in")
+                        Text(stringResource(R.string.account_sign_in))
                     }
                     OutlinedButton(
                         enabled = !busy,
                         onClick = {
                             launchTask {
                                 if (email.isBlank() || password.length < 8) {
-                                    "Use a valid email and at least 8 characters."
+                                    msgNeedValid
                                 } else {
                                     CloudAccount.signUp(email.trim(), password)
                                     password = ""
-                                    "Account created and signed in."
+                                    msgCreated
                                 }
                             }
                         },
                         border = BorderStroke(1.dp, OutlineColor)
                     ) {
-                        Text("Create account", color = TextPrimary)
+                        Text(stringResource(R.string.account_create), color = TextPrimary)
                     }
                 }
             } else {
                 Text(
-                    text = "Signed in as ${session.email}",
+                    text = stringResource(R.string.account_signed_in_as, session.email),
                     color = TextPrimary,
                     fontSize = 14.sp
                 )
@@ -177,7 +188,7 @@ fun AccountSection() {
                     onClick = {
                         launchTask {
                             CloudAccount.uploadVault(context)
-                            "Encrypted backup uploaded."
+                            msgUploaded
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -186,7 +197,7 @@ fun AccountSection() {
                         contentColor = Obsidian
                     )
                 ) {
-                    Text("Upload encrypted backup")
+                    Text(stringResource(R.string.account_upload))
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
@@ -195,7 +206,7 @@ fun AccountSection() {
                     modifier = Modifier.fillMaxWidth(),
                     border = BorderStroke(1.dp, OutlineColor)
                 ) {
-                    Text("Restore from cloud", color = TextPrimary)
+                    Text(stringResource(R.string.account_restore), color = TextPrimary)
                 }
                 TextButton(
                     enabled = !busy,
@@ -204,13 +215,17 @@ fun AccountSection() {
                         message = null
                     }
                 ) {
-                    Text("Sign out", color = TextMuted)
+                    Text(stringResource(R.string.account_sign_out), color = TextMuted)
                 }
             }
 
             if (busy) {
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(text = "Working...", color = TextMuted, fontSize = 13.sp)
+                Text(
+                    text = stringResource(R.string.lock_btn_working),
+                    color = TextMuted,
+                    fontSize = 13.sp
+                )
             }
             if (message != null) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -223,10 +238,12 @@ fun AccountSection() {
         AlertDialog(
             onDismissRequest = { confirmRestore = false },
             containerColor = Surface2,
-            title = { Text("Restore from cloud?", color = TextPrimary) },
+            title = {
+                Text(stringResource(R.string.account_restore_title), color = TextPrimary)
+            },
             text = {
                 Text(
-                    text = "This replaces the vault on this device with the cloud copy. The current local vault is kept as a backup file. You will need the master password used when the cloud backup was made.",
+                    text = stringResource(R.string.account_restore_body),
                     color = TextMuted
                 )
             },
@@ -237,19 +254,19 @@ fun AccountSection() {
                         launchTask {
                             if (CloudAccount.restoreVault(context)) {
                                 VaultSession.lock()
-                                "Restored. Unlock with the backup's master password."
+                                msgRestored
                             } else {
-                                "No backup found in the cloud."
+                                msgNoBackup
                             }
                         }
                     }
                 ) {
-                    Text("Restore", color = Accent)
+                    Text(stringResource(R.string.account_restore_confirm), color = Accent)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { confirmRestore = false }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.account_cancel), color = TextMuted)
                 }
             }
         )
