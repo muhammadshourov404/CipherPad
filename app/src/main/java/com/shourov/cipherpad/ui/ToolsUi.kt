@@ -1,6 +1,7 @@
 package com.shourov.cipherpad.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,12 +29,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shourov.cipherpad.R
 import com.shourov.cipherpad.tools.SecurityTools
 import com.shourov.cipherpad.tools.ToolFunctions
 import com.shourov.cipherpad.ui.theme.Accent
@@ -44,59 +46,59 @@ import com.shourov.cipherpad.ui.theme.TextPrimary
 
 private data class ToolDef(
     val id: String,
-    val title: String,
-    val description: String,
-    val actions: List<Pair<String, (String) -> String>>
+    @StringRes val titleRes: Int,
+    @StringRes val descRes: Int,
+    val actions: List<Pair<Int, (String) -> String>>
 )
 
 private val toolDefs = listOf(
     ToolDef(
-        "base64", "Base64", "Encode or decode text.",
+        "base64", R.string.tool_base64_title, R.string.tool_base64_desc,
         listOf(
-            "Encode" to ToolFunctions::base64Encode,
-            "Decode" to ToolFunctions::base64Decode
+            R.string.action_encode to ToolFunctions::base64Encode,
+            R.string.action_decode to ToolFunctions::base64Decode
         )
     ),
     ToolDef(
-        "hex", "Hex", "Convert text to hex and back.",
+        "hex", R.string.tool_hex_title, R.string.tool_hex_desc,
         listOf(
-            "Encode" to ToolFunctions::hexEncode,
-            "Decode" to ToolFunctions::hexDecode
+            R.string.action_encode to ToolFunctions::hexEncode,
+            R.string.action_decode to ToolFunctions::hexDecode
         )
     ),
     ToolDef(
-        "url", "URL encode", "Percent-encode or decode URL text.",
+        "url", R.string.tool_url_title, R.string.tool_url_desc,
         listOf(
-            "Encode" to ToolFunctions::urlEncode,
-            "Decode" to ToolFunctions::urlDecode
+            R.string.action_encode to ToolFunctions::urlEncode,
+            R.string.action_decode to ToolFunctions::urlDecode
         )
     ),
     ToolDef(
-        "hash", "Hash generator", "SHA-256, SHA-512, SHA-1 and MD5 of text.",
-        listOf("Compute" to ToolFunctions::hashes)
+        "hash", R.string.tool_hash_title, R.string.tool_hash_desc,
+        listOf(R.string.action_compute to ToolFunctions::hashes)
     ),
     ToolDef(
-        "jwt", "JWT inspector", "Decode header and payload. No signature check.",
-        listOf("Decode" to ToolFunctions::jwtDecode)
+        "jwt", R.string.tool_jwt_title, R.string.tool_jwt_desc,
+        listOf(R.string.action_decode to ToolFunctions::jwtDecode)
     ),
     ToolDef(
-        "secrets", "Secret scanner", "Find API keys, tokens and private keys in text.",
-        listOf("Scan" to SecurityTools::scanSecrets)
+        "secrets", R.string.tool_secrets_title, R.string.tool_secrets_desc,
+        listOf(R.string.action_scan to SecurityTools::scanSecrets)
     ),
     ToolDef(
-        "redact", "Log redactor", "Mask IPs, emails, tokens, cookies and auth headers.",
-        listOf("Redact" to SecurityTools::redact)
+        "redact", R.string.tool_redact_title, R.string.tool_redact_desc,
+        listOf(R.string.action_redact to SecurityTools::redact)
     ),
     ToolDef(
-        "defang", "Defang / Refang", "Make links and indicators safe to share.",
+        "defang", R.string.tool_defang_title, R.string.tool_defang_desc,
         listOf(
-            "Defang" to SecurityTools::defang,
-            "Refang" to SecurityTools::refang
+            R.string.action_defang to SecurityTools::defang,
+            R.string.action_refang to SecurityTools::refang
         )
     ),
     ToolDef(
-        "cidr", "CIDR calculator", "IPv4 range from CIDR, for example 192.168.1.0/24.",
-        listOf("Calculate" to SecurityTools::cidr)
+        "cidr", R.string.tool_cidr_title, R.string.tool_cidr_desc,
+        listOf(R.string.action_calculate to SecurityTools::cidr)
     )
 )
 
@@ -107,12 +109,15 @@ fun ToolsHub() {
     val tool = toolDefs.firstOrNull { it.id == openId }
 
     if (tool == null) {
-        ScreenColumn("Tools", "Offline. Nothing leaves your device.") {
+        ScreenColumn(
+            stringResource(R.string.tools_title),
+            stringResource(R.string.tools_subtitle)
+        ) {
             items(toolDefs, key = { it.id }) { t ->
                 InfoCard(
-                    title = t.title,
-                    body = t.description,
-                    tag = "offline",
+                    title = stringResource(t.titleRes),
+                    body = stringResource(t.descRes),
+                    tag = stringResource(R.string.tag_offline),
                     onClick = { openId = t.id }
                 )
             }
@@ -135,7 +140,8 @@ private fun toolFieldColors() = OutlinedTextFieldDefaults.colors(
 
 @Composable
 private fun ToolRunner(tool: ToolDef, onBack: () -> Unit) {
-        val clipboard = rememberSecureClipboard()
+    val clipboard = rememberSecureClipboard()
+    val invalidMsg = stringResource(R.string.tool_invalid)
     var input by remember(tool.id) { mutableStateOf("") }
     var output by remember(tool.id) { mutableStateOf("") }
     var failed by remember(tool.id) { mutableStateOf(false) }
@@ -150,22 +156,21 @@ private fun ToolRunner(tool: ToolDef, onBack: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) {
-                Text("Back", color = TextMuted)
+                Text(stringResource(R.string.editor_back), color = TextMuted)
             }
             Text(
-                text = tool.title,
+                text = stringResource(tool.titleRes),
                 color = TextPrimary,
                 fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace
+                fontWeight = FontWeight.Bold
             )
         }
-        Text(text = tool.description, color = TextMuted, fontSize = 14.sp)
+        Text(text = stringResource(tool.descRes), color = TextMuted, fontSize = 14.sp)
 
         OutlinedTextField(
             value = input,
             onValueChange = { input = it },
-            label = { Text("Input") },
+            label = { Text(stringResource(R.string.tool_input)) },
             minLines = 4,
             textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
             modifier = Modifier.fillMaxWidth(),
@@ -173,14 +178,14 @@ private fun ToolRunner(tool: ToolDef, onBack: () -> Unit) {
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            tool.actions.forEach { (label, action) ->
+            tool.actions.forEach { (labelRes, action) ->
                 Button(
                     onClick = {
                         try {
                             output = action(input)
                             failed = false
                         } catch (e: Exception) {
-                            output = "Invalid input for this operation."
+                            output = invalidMsg
                             failed = true
                         }
                     },
@@ -189,7 +194,7 @@ private fun ToolRunner(tool: ToolDef, onBack: () -> Unit) {
                         contentColor = Obsidian
                     )
                 ) {
-                    Text(label)
+                    Text(stringResource(labelRes))
                 }
             }
             OutlinedButton(
@@ -200,7 +205,7 @@ private fun ToolRunner(tool: ToolDef, onBack: () -> Unit) {
                 },
                 border = BorderStroke(1.dp, OutlineColor)
             ) {
-                Text("Clear", color = TextPrimary)
+                Text(stringResource(R.string.action_clear), color = TextPrimary)
             }
         }
 
@@ -208,7 +213,7 @@ private fun ToolRunner(tool: ToolDef, onBack: () -> Unit) {
             value = output,
             onValueChange = { },
             readOnly = true,
-            label = { Text("Output") },
+            label = { Text(stringResource(R.string.tool_output)) },
             minLines = 4,
             textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
             modifier = Modifier.fillMaxWidth(),
@@ -220,7 +225,7 @@ private fun ToolRunner(tool: ToolDef, onBack: () -> Unit) {
             enabled = output.isNotEmpty() && !failed,
             border = BorderStroke(1.dp, OutlineColor)
         ) {
-            Text("Copy output", color = TextPrimary)
+            Text(stringResource(R.string.action_copy_output), color = TextPrimary)
         }
     }
 }
