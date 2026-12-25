@@ -18,9 +18,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shourov.cipherpad.R
 import com.shourov.cipherpad.crypto.LockSettings
 import com.shourov.cipherpad.ui.theme.Accent
 import com.shourov.cipherpad.ui.theme.Obsidian
@@ -42,14 +44,14 @@ fun AutoLockSection() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Auto-lock",
+                text = stringResource(R.string.autolock_title),
                 color = TextPrimary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Lock the vault after the app has been in the background for:",
+                text = stringResource(R.string.autolock_desc),
                 color = TextMuted,
                 fontSize = 14.sp
             )
@@ -60,7 +62,7 @@ fun AutoLockSection() {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    rowItems.forEach { (label, value) ->
+                    rowItems.forEach { (labelRes, value) ->
                         if (value == current) {
                             Button(
                                 onClick = { LockSettings.set(context, value) },
@@ -70,7 +72,7 @@ fun AutoLockSection() {
                                     contentColor = Obsidian
                                 )
                             ) {
-                                Text(label)
+                                Text(stringResource(labelRes))
                             }
                         } else {
                             OutlinedButton(
@@ -78,7 +80,7 @@ fun AutoLockSection() {
                                 modifier = Modifier.weight(1f),
                                 border = BorderStroke(1.dp, OutlineColor)
                             ) {
-                                Text(label, color = TextPrimary)
+                                Text(stringResource(labelRes), color = TextPrimary)
                             }
                         }
                     }
@@ -87,7 +89,7 @@ fun AutoLockSection() {
             }
 
             Text(
-                text = "Turning the screen off always locks the vault. Copied text is cleared from the clipboard after 30 seconds.",
+                text = stringResource(R.string.autolock_note),
                 color = TextMuted,
                 fontSize = 12.sp
             )
