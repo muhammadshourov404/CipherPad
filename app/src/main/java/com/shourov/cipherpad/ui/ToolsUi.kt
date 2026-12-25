@@ -135,7 +135,7 @@ private fun toolFieldColors() = OutlinedTextFieldDefaults.colors(
 
 @Composable
 private fun ToolRunner(tool: ToolDef, onBack: () -> Unit) {
-    val clipboard = LocalClipboardManager.current
+        val clipboard = rememberSecureClipboard()
     var input by remember(tool.id) { mutableStateOf("") }
     var output by remember(tool.id) { mutableStateOf("") }
     var failed by remember(tool.id) { mutableStateOf(false) }
