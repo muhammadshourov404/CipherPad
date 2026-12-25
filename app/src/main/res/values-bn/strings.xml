@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_notes">নোট</string>
+    <string name="tab_tools">টুলস</string>
+    <string name="tab_vault">ভল্ট</string>
+    <string name="tab_settings">সেটিংস</string>
+    <string name="cd_new_note">নতুন নোট</string>
+
+    <string name="lock_locked">ভল্ট লক করা আছে</string>
+    <string name="lock_create">আপনার ভল্ট তৈরি করুন</string>
+    <string name="lock_master_password">মাস্টার পাসওয়ার্ড</string>
+    <string name="lock_confirm_password">পাসওয়ার্ড নিশ্চিত করুন</string>
+    <string name="lock_warning_forget">এই পাসওয়ার্ড ভুলে গেলে আমার নোট ফিরে পাওয়া যাবে না।</string>
+    <string name="lock_btn_unlock">আনলক করুন</string>
+    <string name="lock_btn_create">ভল্ট তৈরি করুন</string>
+    <string name="lock_btn_working">কাজ চলছে...</string>
+    <string name="lock_err_min">কমপক্ষে ৮টি অক্ষর ব্যবহার করুন।</string>
+    <string name="lock_err_mismatch">পাসওয়ার্ড দুটি মিলছে না।</string>
+    <string name="lock_err_confirm">অনুগ্রহ করে ওপরের সতর্কবার্তাটি নিশ্চিত করুন।</string>
+    <string name="lock_err_wrong">ভুল পাসওয়ার্ড।</string>
+    <string name="lock_err_open">ভল্ট খোলা যায়নি।</string>
+
+    <string name="notes_title">নোট</string>
+    <string name="notes_count">এই ডিভাইসে %1$dটি সংরক্ষিত</string>
+    <string name="notes_empty_title">এখনো কোনো নোট নেই</string>
+    <string name="notes_empty_body">প্রথম নোট তৈরি করতে সবুজ বোতামে ট্যাপ করুন।</string>
+    <string name="note_untitled">শিরোনামহীন</string>
+    <string name="editor_back">ফিরে যান</string>
+    <string name="editor_delete">মুছুন</string>
+    <string name="editor_save">সংরক্ষণ করুন</string>
+    <string name="editor_title">শিরোনাম</string>
+    <string name="editor_tag">ট্যাগ</string>
+    <string name="editor_content">বিষয়বস্তু</string>
+
+    <string name="vault_title">ভল্ট</string>
+    <string name="vault_subtitle">এনক্রিপ্টেড লোকাল স্টোরেজ।</string>
+    <string name="vault_card_title">AES-256-GCM সক্রিয়</string>
+    <string name="vault_card_body">নোটগুলো আপনার মাস্টার পাসওয়ার্ড থেকে PBKDF2-HMAC-SHA256 দিয়ে তৈরি কী দিয়ে এনক্রিপ্ট করা হয়। ভল্ট আনলক থাকা অবস্থায় কীটি শুধু মেমরিতে থাকে।</string>
+    <string name="vault_tag">আনলকড</string>
+    <string name="vault_lock_now">এখনই লক করুন</string>
+
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_subtitle">অ্যাপের পছন্দসমূহ।</string>
+    <string name="settings_about">পরিচিতি</string>
+    <string name="language_title">ভাষা</string>
+    <string name="language_system">সিস্টেম ডিফল্ট</string>
+</resources>
