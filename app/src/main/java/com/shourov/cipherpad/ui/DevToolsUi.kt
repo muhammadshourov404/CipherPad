@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -42,6 +43,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shourov.cipherpad.R
 import com.shourov.cipherpad.tools.DiffEngine
 import com.shourov.cipherpad.tools.DiffKind
 import com.shourov.cipherpad.tools.DiffLine
@@ -55,7 +57,11 @@ import com.shourov.cipherpad.ui.theme.TextPrimary
 @Composable
 fun ToolsRoot() {
     var section by rememberSaveable { mutableIntStateOf(0) }
-    val labels = listOf("Utilities", "Editor", "Diff")
+    val labels = listOf(
+        stringResource(R.string.tools_utilities),
+        stringResource(R.string.tools_editor),
+        stringResource(R.string.tools_diff)
+    )
 
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
@@ -197,26 +203,25 @@ fun CodeEditor() {
                 enabled = code.isNotEmpty(),
                 border = BorderStroke(1.dp, OutlineColor)
             ) {
-                Text("Copy", color = TextPrimary)
+                Text(stringResource(R.string.editor_copy), color = TextPrimary)
             }
             OutlinedButton(
                 onClick = { code = "" },
                 border = BorderStroke(1.dp, OutlineColor)
             ) {
-                Text("Clear", color = TextPrimary)
+                Text(stringResource(R.string.action_clear), color = TextPrimary)
             }
             OutlinedButton(
                 onClick = { NoteDraft.request("Snippet (" + language + ")", code, language) },
                 enabled = code.isNotEmpty(),
                 border = BorderStroke(1.dp, OutlineColor)
             ) {
-                Text("To note", color = TextPrimary)
+                Text(stringResource(R.string.editor_to_note), color = TextPrimary)
             }
             Text(
-                text = lineCount.toString() + " ln",
+                text = stringResource(R.string.editor_lines, lineCount),
                 color = TextMuted,
                 fontSize = 12.sp,
-                fontFamily = FontFamily.Monospace,
                 modifier = Modifier.padding(start = 4.dp)
             )
         }
@@ -239,7 +244,7 @@ fun DiffViewer() {
     var original by rememberSaveable { mutableStateOf("") }
     var changed by rememberSaveable { mutableStateOf("") }
     var result by remember { mutableStateOf<List<DiffLine>?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var failed by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -252,7 +257,7 @@ fun DiffViewer() {
         OutlinedTextField(
             value = original,
             onValueChange = { original = it },
-            label = { Text("Original") },
+            label = { Text(stringResource(R.string.diff_original)) },
             minLines = 4,
             textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
             modifier = Modifier.fillMaxWidth(),
@@ -261,7 +266,7 @@ fun DiffViewer() {
         OutlinedTextField(
             value = changed,
             onValueChange = { changed = it },
-            label = { Text("Changed") },
+            label = { Text(stringResource(R.string.diff_changed)) },
             minLines = 4,
             textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
             modifier = Modifier.fillMaxWidth(),
@@ -276,10 +281,10 @@ fun DiffViewer() {
                             DiffEngine.splitLines(original),
                             DiffEngine.splitLines(changed)
                         )
-                        error = null
+                        failed = false
                     } catch (e: Exception) {
                         result = null
-                        error = e.message ?: "Could not compare."
+                        failed = true
                     }
                 },
                 colors = ButtonDefaults.buttonColors(
@@ -287,23 +292,27 @@ fun DiffViewer() {
                     contentColor = Obsidian
                 )
             ) {
-                Text("Compare")
+                Text(stringResource(R.string.diff_compare))
             }
             OutlinedButton(
                 onClick = {
                     original = ""
                     changed = ""
                     result = null
-                    error = null
+                    failed = false
                 },
                 border = BorderStroke(1.dp, OutlineColor)
             ) {
-                Text("Clear", color = TextPrimary)
+                Text(stringResource(R.string.action_clear), color = TextPrimary)
             }
         }
 
-        if (error != null) {
-            Text(text = error ?: "", color = Color(0xFFF85149), fontSize = 13.sp)
+        if (failed) {
+            Text(
+                text = stringResource(R.string.diff_failed),
+                color = Color(0xFFF85149),
+                fontSize = 13.sp
+            )
         }
 
         val lines = result
@@ -312,13 +321,12 @@ fun DiffViewer() {
             val removed = lines.count { it.kind == DiffKind.REMOVED }
             Text(
                 text = if (added == 0 && removed == 0) {
-                    "No differences."
+                    stringResource(R.string.diff_none)
                 } else {
-                    "+" + added + " added, -" + removed + " removed"
+                    stringResource(R.string.diff_summary, added, removed)
                 },
                 color = TextMuted,
-                fontSize = 13.sp,
-                fontFamily = FontFamily.Monospace
+                fontSize = 13.sp
             )
             Column(modifier = Modifier.fillMaxWidth()) {
                 lines.forEach { line ->
