@@ -30,12 +30,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shourov.cipherpad.R
 import com.shourov.cipherpad.crypto.VaultSession
 import com.shourov.cipherpad.data.NoteRepository
 import com.shourov.cipherpad.ui.theme.Accent
@@ -70,6 +72,12 @@ fun LockScreen(repo: NoteRepository) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
 
+    val errMin = stringResource(R.string.lock_err_min)
+    val errMismatch = stringResource(R.string.lock_err_mismatch)
+    val errConfirm = stringResource(R.string.lock_err_confirm)
+    val errWrong = stringResource(R.string.lock_err_wrong)
+    val errOpen = stringResource(R.string.lock_err_open)
+
     fun submit() {
         if (busy) return
         error = null
@@ -77,15 +85,15 @@ fun LockScreen(repo: NoteRepository) {
             if (password.isEmpty()) return
         } else {
             if (password.length < 8) {
-                error = "Use at least 8 characters."
+                error = errMin
                 return
             }
             if (password != confirm) {
-                error = "Passwords do not match."
+                error = errMismatch
                 return
             }
             if (!understood) {
-                error = "Please confirm the warning above."
+                error = errConfirm
                 return
             }
         }
@@ -105,10 +113,10 @@ fun LockScreen(repo: NoteRepository) {
                     confirm = ""
                     VaultSession.unlock(key)
                 } else {
-                    error = "Wrong password."
+                    error = errWrong
                 }
             } catch (e: Exception) {
-                error = "Vault could not be opened."
+                error = errOpen
             }
             busy = false
         }
@@ -133,17 +141,20 @@ fun LockScreen(repo: NoteRepository) {
             fontFamily = FontFamily.Monospace
         )
         Text(
-            text = if (vaultExists) "Vault locked" else "Create your vault",
+            text = if (vaultExists) {
+                stringResource(R.string.lock_locked)
+            } else {
+                stringResource(R.string.lock_create)
+            },
             color = TextMuted,
-            fontSize = 14.sp,
-            fontFamily = FontFamily.Monospace
+            fontSize = 14.sp
         )
         Spacer(modifier = Modifier.height(24.dp))
 
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Master password") },
+            label = { Text(stringResource(R.string.lock_master_password)) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -156,7 +167,7 @@ fun LockScreen(repo: NoteRepository) {
             OutlinedTextField(
                 value = confirm,
                 onValueChange = { confirm = it },
-                label = { Text("Confirm password") },
+                label = { Text(stringResource(R.string.lock_confirm_password)) },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -175,7 +186,7 @@ fun LockScreen(repo: NoteRepository) {
                     )
                 )
                 Text(
-                    text = "If I forget this password, my notes cannot be recovered.",
+                    text = stringResource(R.string.lock_warning_forget),
                     color = TextMuted,
                     fontSize = 13.sp
                 )
@@ -199,9 +210,9 @@ fun LockScreen(repo: NoteRepository) {
         ) {
             Text(
                 when {
-                    busy -> "Working..."
-                    vaultExists -> "Unlock"
-                    else -> "Create vault"
+                    busy -> stringResource(R.string.lock_btn_working)
+                    vaultExists -> stringResource(R.string.lock_btn_unlock)
+                    else -> stringResource(R.string.lock_btn_create)
                 }
             )
         }
