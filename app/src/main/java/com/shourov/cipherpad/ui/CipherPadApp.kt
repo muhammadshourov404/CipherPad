@@ -20,6 +20,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -73,6 +74,24 @@ private fun MainApp(repo: NoteRepository) {
     }
 
     BackHandler(enabled = isEditing) { editingId = null }
+
+    val draft = NoteDraft.pending
+    if (draft != null) {
+        LaunchedEffect(draft) {
+            val note = Note(
+                id = UUID.randomUUID().toString(),
+                title = draft.title,
+                body = draft.body,
+                tag = draft.tag,
+                updatedAt = System.currentTimeMillis()
+            )
+            notes.add(note)
+            persist()
+            NoteDraft.clear()
+            selected = 0
+            editingId = note.id
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -154,15 +173,6 @@ private fun MainApp(repo: NoteRepository) {
 }
 
 @Composable
-private fun ToolsScreen() {
-    ScreenColumn("Tools", "Offline utilities. Coming in later steps.") {
-        item { InfoCard("Base64 / Hex / URL", "Encode and decode text.", "planned") }
-        item { InfoCard("Hash generator", "SHA-256 and SHA-512 checksums.", "planned") }
-        item { InfoCard("JWT inspector", "Decode tokens locally.", "planned") }
-    }
-}
-
-@Composable
 private fun VaultScreen() {
     ScreenColumn("Vault", "Encrypted local storage.") {
         item {
@@ -190,7 +200,8 @@ private fun VaultScreen() {
 private fun SettingsScreen() {
     ScreenColumn("Settings", "App preferences.") {
         item { InfoCard("Language", "English (default).") }
-        item { InfoCard("About", "CipherPad v0.2.0") }
-                item { AccountSection() }
+        item { InfoCard("About", "CipherPad v0.3.0") }
+        item { AccountSection() }
+        item { AutoLockSection() }
     }
 }
