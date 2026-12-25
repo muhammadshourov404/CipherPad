@@ -23,8 +23,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import com.shourov.cipherpad.R
 import com.shourov.cipherpad.data.Note
 import com.shourov.cipherpad.ui.theme.Accent
 import com.shourov.cipherpad.ui.theme.Obsidian
@@ -36,18 +38,22 @@ private val Danger = Color(0xFFF85149)
 
 @Composable
 fun NotesScreen(notes: List<Note>, onOpen: (Note) -> Unit) {
-    ScreenColumn("Notes", "${notes.size} saved on this device") {
+    val untitled = stringResource(R.string.note_untitled)
+    ScreenColumn(
+        stringResource(R.string.notes_title),
+        stringResource(R.string.notes_count, notes.size)
+    ) {
         if (notes.isEmpty()) {
             item {
                 InfoCard(
-                    title = "No notes yet",
-                    body = "Tap the green button to create your first note."
+                    title = stringResource(R.string.notes_empty_title),
+                    body = stringResource(R.string.notes_empty_body)
                 )
             }
         } else {
             items(notes, key = { it.id }) { note ->
                 InfoCard(
-                    title = note.title.ifBlank { "Untitled" },
+                    title = note.title.ifBlank { untitled },
                     body = note.body.take(120),
                     tag = note.tag,
                     onClick = { onOpen(note) }
@@ -92,12 +98,12 @@ fun NoteEditor(
             verticalAlignment = Alignment.CenterVertically
         ) {
             TextButton(onClick = onClose) {
-                Text("Back", color = TextMuted)
+                Text(stringResource(R.string.editor_back), color = TextMuted)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (onDelete != null) {
                     TextButton(onClick = onDelete) {
-                        Text("Delete", color = Danger)
+                        Text(stringResource(R.string.editor_delete), color = Danger)
                     }
                 }
                 Button(
@@ -107,7 +113,7 @@ fun NoteEditor(
                         contentColor = Obsidian
                     )
                 ) {
-                    Text("Save")
+                    Text(stringResource(R.string.editor_save))
                 }
             }
         }
@@ -115,7 +121,7 @@ fun NoteEditor(
         OutlinedTextField(
             value = title,
             onValueChange = { title = it },
-            label = { Text("Title") },
+            label = { Text(stringResource(R.string.editor_title)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
             colors = fieldColors()
@@ -123,7 +129,7 @@ fun NoteEditor(
         OutlinedTextField(
             value = tag,
             onValueChange = { tag = it },
-            label = { Text("Tag") },
+            label = { Text(stringResource(R.string.editor_tag)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
             colors = fieldColors()
@@ -131,7 +137,7 @@ fun NoteEditor(
         OutlinedTextField(
             value = body,
             onValueChange = { body = it },
-            label = { Text("Content") },
+            label = { Text(stringResource(R.string.editor_content)) },
             textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
             modifier = Modifier
                 .fillMaxWidth()
