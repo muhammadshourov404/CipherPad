@@ -33,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -107,7 +106,7 @@ private class SyntaxTransformation(private val language: String) : VisualTransfo
 
 @Composable
 fun CodeEditor() {
-    val clipboard = LocalClipboardManager.current
+    val clipboard = rememberSecureClipboard()
     var language by rememberSaveable { mutableStateOf("kotlin") }
     var code by rememberSaveable { mutableStateOf("") }
     val transformation = remember(language) { SyntaxTransformation(language) }
@@ -206,8 +205,15 @@ fun CodeEditor() {
             ) {
                 Text("Clear", color = TextPrimary)
             }
+            OutlinedButton(
+                onClick = { NoteDraft.request("Snippet (" + language + ")", code, language) },
+                enabled = code.isNotEmpty(),
+                border = BorderStroke(1.dp, OutlineColor)
+            ) {
+                Text("To note", color = TextPrimary)
+            }
             Text(
-                text = "Lines " + lineCount + "  Chars " + code.length,
+                text = lineCount.toString() + " ln",
                 color = TextMuted,
                 fontSize = 12.sp,
                 fontFamily = FontFamily.Monospace,
